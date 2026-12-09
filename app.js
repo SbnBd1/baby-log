@@ -1,3 +1,13 @@
+(function(){
+var themeKey='baby-log:theme';
+function getStored(){try{return localStorage.getItem(themeKey)}catch(e){return null}}
+function systemPref(){try{return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){return 'light'}}
+var currentTheme=getStored()||systemPref();
+function setTheme(t,save){currentTheme=t;try{document.documentElement.dataset.theme=t}catch(e){} var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=t==='dark'?'#17121d':'#f8f4ed'; var btn=document.getElementById('themeToggle');if(btn){btn.textContent=t==='dark'?'☀️ Light':'🌙 Dark';btn.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode')} if(save!==false){try{localStorage.setItem(themeKey,t)}catch(e){}}}
+setTheme(currentTheme,false);
+var tb=document.getElementById('themeToggle');if(tb)tb.addEventListener('click',function(){setTheme(currentTheme==='dark'?'light':'dark')});
+try{var mq=window.matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',function(e){if(!getStored())setTheme(e.matches?'dark':'light',false)})}catch(e){}
+})();
 'use strict';
 const $=id=>document.getElementById(id);
 const node=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x;};

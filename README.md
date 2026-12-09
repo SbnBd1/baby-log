@@ -2,6 +2,8 @@
 
 An English-language baby tracker for Safari and the iPhone Home Screen. No account, dependencies, analytics, or server database. Records and profile are saved in the current app/browser storage. No family information is embedded in this project.
 
+Light and dark mode: Use the 🌙/☀️ button at the top-right to switch. The app follows your iPhone's system appearance on first load and remembers your manual choice on this device.
+
 ## Deploy
 
 Serve the files in this folder unchanged from an HTTPS static site. If using GitHub Pages, publish from the repository’s `main` branch, root folder, and enable HTTPS. The asset paths are relative and support a repository subpath.
